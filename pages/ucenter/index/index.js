@@ -115,5 +115,14 @@ Page({
       }
     })
 
+  },
+
+  goAdmin: function () {
+    var token = wx.getStorageSync("admin_token");
+    if (token) {
+      wx.navigateTo({ url: "/pages/admin/orders/orders" });
+    } else {
+      wx.navigateTo({ url: "/pages/admin/login/login" });
+    }
   }
 })

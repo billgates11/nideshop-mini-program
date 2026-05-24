@@ -1,14 +1,35 @@
 <!-- 甜也甜品预定 - 预定结果 -->
-<view class="container">
-  <view class="msg {{status == 1 ? 'success' : 'fail'}}">
-    <view class="icon-box">
-      <text class="icon">{{status == 1 ? '✅' : '❌'}}</text>
+<view class="page">
+  <!-- 成功/失败图标 & 文案 -->
+  <view class="result-header">
+    <view class="icon-ring {{status == 1 ? 'ring-success' : 'ring-fail'}}">
+      <view class="icon-inner">
+        <text class="icon-symbol">{{status == 1 ? '✓' : '✕'}}</text>
+      </view>
     </view>
-    <text class="title">{{status == 1 ? '预定成功！' : '预定失败'}}</text>
-    <text class="desc">{{status == 1 ? '老板已收到您的预定，请按时取货～' : '请返回重试，或联系店主'}}</text>
+    <view class="result-title">{{status == 1 ? '预定成功' : '预定失败'}}</view>
+    <view class="result-subtitle">{{status == 1 ? '甜也已收到您的预定，请按时取货 🍰' : '很抱歉预定未成功，请重试或联系店主'}}</view>
   </view>
-  <view class="btn-group">
-    <navigator url="/pages/index/index" open-type="switchTab" class="btn btn-home">返回首页</navigator>
-    <navigator url="/pages/ucenter/order/order" open-type="switchTab" class="btn btn-order">我的订单</navigator>
+
+  <!-- 订单信息卡片 -->
+  <view class="order-card" wx:if="{{status == 1}}">
+    <view class="card-header">订单信息</view>
+    <view class="card-row">
+      <text class="card-label">订单编号</text>
+      <text class="card-value mono">{{orderId}}</text>
+    </view>
+    <view class="card-row">
+      <text class="card-label">订单状态</text>
+      <view class="status-badge">待取货</view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <view class="btn-primary" bindtap="goOrder">
+      <text>查看订单</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="btn-outline" bindtap="goHome">返回首页</view>
   </view>
 </view>

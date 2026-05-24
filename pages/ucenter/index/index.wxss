@@ -194,4 +194,5 @@ page{
 
 .dialog-login .dialog-body button{
   margin-top: 30rpx;
-}
+}.admin-entry { text-align: center; padding: 24rpx 0; margin-top: 12rpx }
+.admin-txt { font-size: 24rpx; color: #ccc; letter-spacing: 2rpx }

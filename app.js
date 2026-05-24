@@ -14,5 +14,6 @@ App({
       avatar: ''
     },
     token: '',
+    apiRoot: 'http://127.0.0.1:8361/api/'
   }
 })

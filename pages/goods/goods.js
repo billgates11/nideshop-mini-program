@@ -291,7 +291,7 @@ Page({
       }
 
       //验证库存
-      if (checkedProduct.goods_number < this.data.number) {
+      if (checkedProduct[0].goods_number < this.data.number) {
         //找不到对应的product信息，提示没有库存
         wx.showToast({
           image: '/static/images/icon_error.png',
@@ -311,7 +311,7 @@ Page({
             });
             that.setData({
               openAttr: !that.data.openAttr,
-              cartGoodsCount: _res.data.cartTotal.goodsCount
+              cartGoodsCount: (that.data.cartGoodsCount || 0) + that.data.number
             });
           } else {
             wx.showToast({
@@ -327,10 +327,16 @@ Page({
   },
 
   buyNow: function () {
-    this.addToCart();
-    wx.switchTab({
-      url: '/pages/cart/cart'
-    });
+    var that = this;
+    util.request(api.CartAdd, { goodsId: this.data.goods.id, number: this.data.number }, "POST")
+      .then(function (res) {
+        if (res.errno == 0) {
+          that.setData({ openAttr: false, cartGoodsCount: (that.data.cartGoodsCount || 0) + that.data.number });
+          wx.switchTab({ url: '/pages/cart/cart' });
+        } else {
+          wx.showToast({ title: '添加失败', icon: 'none' });
+        }
+      });
   },
   cutNumber: function () {
     this.setData({

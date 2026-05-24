@@ -30,6 +30,10 @@
 
   <view class="about">
     <text class="title">关于甜也</text>
+
+  <view class="admin-entry" bindtap="goAdmin">
+    <text class="admin-txt">后台管理</text>
+  </view>
     <text class="desc">新鲜烘焙 · 每日现做 · 提前预定</text>
     <text class="desc">老板微信：扫描下单页二维码添加</text>
   </view>

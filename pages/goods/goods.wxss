@@ -724,3 +724,37 @@
   text-align: center;
   line-height: 65rpx;
 }
+
+.number-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+.number-bar .t {
+  font-size: 28rpx;
+  color: #333;
+}
+.number-bar .selnum {
+  display: flex;
+  align-items: center;
+}
+.number-bar .selnum .cut,
+.number-bar .selnum .add {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  font-size: 36rpx;
+  color: #666;
+}
+.number-bar .selnum .num {
+  font-size: 32rpx;
+  color: #333;
+  min-width: 80rpx;
+  text-align: center;
+}

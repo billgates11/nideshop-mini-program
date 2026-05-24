@@ -1,0 +1,30 @@
+page { min-height: 100vh; background: #f5f5f5 }
+.container { padding: 0 24rpx 40rpx }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 24rpx 8rpx }
+.title { font-size: 36rpx; font-weight: 700 }
+.tab-btn { font-size: 26rpx; color: #f4a460 }
+.filter-bar { white-space: nowrap; padding: 16rpx 0; display: flex; gap: 12rpx }
+.filter-item { display: inline-flex; padding: 10rpx 28rpx; border-radius: 32rpx; font-size: 26rpx; background: #fff; color: #666 }
+.filter-item.active { background: #f4a460; color: #fff }
+.order-card { background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 20rpx }
+.order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx }
+.order-sn { font-size: 26rpx; color: #999; font-family: monospace }
+.status { font-size: 24rpx; padding: 4rpx 16rpx; border-radius: 20rpx }
+.status-0 { background: #fff3e0; color: #f4a460 }
+.status-1 { background: #e3f2fd; color: #1989fa }
+.status-2 { background: #e8f5e9; color: #07c160 }
+.status-3 { background: #fce4ec; color: #ee5a5a }
+.goods-item { display: flex; gap: 16rpx; padding: 12rpx 0; border-bottom: 1rpx solid #f0f0f0 }
+.goods-item:last-child { border-bottom: none }
+.goods-img { width: 80rpx; height: 80rpx; border-radius: 10rpx }
+.goods-info { flex: 1; display: flex; justify-content: space-between; align-items: center }
+.goods-name { font-size: 28rpx; flex: 1 }
+.goods-price { font-size: 26rpx; color: #999 }
+.order-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 16rpx; padding-top: 16rpx; border-top: 1rpx solid #f0f0f0 }
+.total { font-size: 30rpx; font-weight: 600; color: #f4a460 }
+.actions { display: flex; gap: 12rpx }
+.action-btn { font-size: 24rpx; padding: 8rpx 24rpx; border-radius: 32rpx; border: none }
+.confirm-btn { background: #07c160; color: #fff }
+.complete-btn { background: #f4a460; color: #fff }
+.cancel-btn { background: #eee; color: #999 }
+.empty { text-align: center; padding: 120rpx 0; color: #999; font-size: 28rpx }

@@ -1,0 +1,18 @@
+page { min-height: 100vh; background: #f5f5f5 }
+.container { padding: 0 24rpx 40rpx }
+.header { padding: 24rpx 8rpx }
+.title { font-size: 36rpx; font-weight: 700 }
+.search-bar { padding: 16rpx 0 }
+.search-input { width: 100%; height: 72rpx; background: #fff; border-radius: 36rpx; padding: 0 32rpx; font-size: 28rpx }
+.product-card { display: flex; align-items: center; gap: 20rpx; background: #fff; border-radius: 16rpx; padding: 20rpx 24rpx; margin-bottom: 16rpx }
+.product-img { width: 100rpx; height: 100rpx; border-radius: 12rpx; flex-shrink: 0 }
+.product-info { flex: 1; min-width: 0 }
+.product-name { font-size: 30rpx; font-weight: 500; margin-bottom: 8rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.product-price { font-size: 28rpx; color: #f4a460; font-weight: 600; margin-bottom: 8rpx }
+.product-tags { display: flex; gap: 8rpx }
+.tag { font-size: 20rpx; padding: 2rpx 10rpx; border-radius: 8rpx }
+.tag-new { background: #e3f2fd; color: #1989fa }
+.tag-hot { background: #fce4ec; color: #ee5a5a }
+.product-action { display: flex; flex-direction: column; align-items: center; gap: 4rpx }
+.sale-label { font-size: 22rpx; color: #999 }
+.empty { text-align: center; padding: 120rpx 0; color: #999; font-size: 28rpx }

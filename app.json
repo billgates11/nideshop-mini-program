@@ -8,11 +8,15 @@
     "pages/shopping/checkout/checkout",
     "pages/shopping/address/address",
     "pages/shopping/addressAdd/addressAdd",
+    "pages/payResult/payResult",
     "pages/ucenter/index/index",
     "pages/ucenter/order/order",
     "pages/ucenter/orderDetail/orderDetail",
     "pages/auth/login/login",
-    "pages/search/search"
+    "pages/search/search",
+    "pages/admin/login/login",
+    "pages/admin/orders/orders",
+    "pages/admin/products/products",
   ],
   "window": {
     "backgroundTextStyle": "dark",

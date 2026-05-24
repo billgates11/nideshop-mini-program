@@ -16,10 +16,14 @@
     </view>
   </view>
 
-  <!-- 规格选择 -->
-  <view class="section-nav section-attr" bindtap="switchAttrPop">
-    <view class="t">请选择规格数量</view>
-    <text class="i">›</text>
+  <!-- 数量选择 -->
+  <view class="section-nav number-bar">
+    <text class="t">数量</text>
+    <view class="selnum">
+      <view class="cut" bindtap="cutNumber">-</view>
+      <text class="num">{{number}}</text>
+      <view class="add" bindtap="addNumber">+</view>
+    </view>
   </view>
 
   <!-- 评价 -->
@@ -64,26 +68,4 @@
   <view class="r" bindtap="addToCart">加入购物车</view>
 </view>
 
-<!-- 规格弹窗 -->
-<view class="attr-pop" wx:if="{{attrPop}}">
-  <view class="mask" bindtap="switchAttrPop"></view>
-  <view class="pop-body">
-    <view class="item" wx:for="{{specificationList}}" wx:key="id">
-      <view class="name">{{item.name}}</view>
-      <view class="values">
-        <view class="value {{vitem.checked ? 'selected' : ''}}" 
-              wx:for="{{item.valueList}}" wx:for-item="vitem" wx:key="id"
-              bindtap="clickSkuValue"
-              data-value-id="{{vitem.id}}" data-name-id="{{vitem.specification_id}}">{{vitem.value}}</view>
-      </view>
-    </view>
-    <view class="number-item">
-      <view class="name">数量</view>
-      <view class="selnum">
-        <view class="cut" bindtap="cutNumber">-</view>
-        <input value="{{number}}" class="number" disabled="true" type="number"/>
-        <view class="add" bindtap="addNumber">+</view>
-      </view>
-    </view>
-  </view>
-</view>
+

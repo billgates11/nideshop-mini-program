@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="header">
+    <view class="title">商品管理</view>
+  </view>
+
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索商品..." value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch"/>
+  </view>
+
+  <block wx:if="{{products.length === 0}}">
+    <view class="empty">暂无商品</view>
+  </block>
+
+  <view class="product-list" wx:else>
+    <view class="product-card" wx:for="{{products}}" wx:key="id">
+      <image src="{{item.list_pic_url}}" mode="aspectFill" class="product-img"/>
+      <view class="product-info">
+        <view class="product-name">{{item.name}}</view>
+        <view class="product-price">¥{{item.price}}</view>
+        <view class="product-tags">
+          <text wx:if="{{item.is_new}}" class="tag tag-new">新品</text>
+          <text wx:if="{{item.is_hot}}" class="tag tag-hot">热卖</text>
+        </view>
+      </view>
+      <view class="product-action">
+        <switch checked="{{item.is_on_sale}}" data-item="{{item}}" bindchange="onToggleSale"/>
+        <text class="sale-label">{{item.is_on_sale ? '在售' : '下架'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

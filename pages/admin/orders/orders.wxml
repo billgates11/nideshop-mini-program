@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="header">
+    <view class="title">订单管理</view>
+    <view class="tab-btn" bindtap="goProducts">商品管理 ›</view>
+  </view>
+
+  <scroll-view class="filter-bar" scroll-x>
+    <view class="filter-item {{filterStatus===-1?'active':''}}" data-status="-1" bindtap="onStatusFilter">全部</view>
+    <view class="filter-item {{filterStatus===0?'active':''}}" data-status="0" bindtap="onStatusFilter">待确认</view>
+    <view class="filter-item {{filterStatus===1?'active':''}}" data-status="1" bindtap="onStatusFilter">已确认</view>
+    <view class="filter-item {{filterStatus===2?'active':''}}" data-status="2" bindtap="onStatusFilter">已完成</view>
+    <view class="filter-item {{filterStatus===3?'active':''}}" data-status="3" bindtap="onStatusFilter">已取消</view>
+  </scroll-view>
+
+  <block wx:if="{{orders.length === 0}}">
+    <view class="empty">暂无订单</view>
+  </block>
+
+  <view class="order-list" wx:else>
+    <view class="order-card" wx:for="{{orders}}" wx:key="id">
+      <view class="order-top">
+        <text class="order-sn">#{{item.order_sn || item.id}}</text>
+        <text class="status status-{{item.order_status}}">{{item.order_status_text}}</text>
+      </view>
+      <view class="goods-list">
+        <view class="goods-item" wx:for="{{item.goodsList}}" wx:for-item="g" wx:key="product_id">
+          <image src="{{g.list_pic_url}}" mode="aspectFill" class="goods-img"/>
+          <view class="goods-info">
+            <text class="goods-name">{{g.goods_name}}</text>
+            <text class="goods-price">¥{{g.retail_price}} × {{g.number}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="order-bottom">
+        <text class="total">合计 ¥{{item.actual_price}}</text>
+        <view class="actions">
+          <button class="action-btn confirm-btn" wx:if="{{item.order_status === 0}}" data-id="{{item.id}}" bindtap="onConfirm">确认</button>
+          <button class="action-btn complete-btn" wx:if="{{item.order_status === 1}}" data-id="{{item.id}}" bindtap="onComplete">完成</button>
+          <button class="action-btn cancel-btn" wx:if="{{item.order_status === 0}}" data-id="{{item.id}}" bindtap="onCancel">取消</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

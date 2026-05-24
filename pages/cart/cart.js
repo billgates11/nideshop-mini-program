@@ -44,7 +44,7 @@ Page({
         console.log(res.data);
         that.setData({
           cartGoods: res.data.cartList,
-          cartTotal: res.data.cartTotal
+          cartTotal: res.data.cartTotal || { goodsCount: (res.data.cartList || []).length }
         });
       }
 
@@ -73,7 +73,7 @@ Page({
           console.log(res.data);
           that.setData({
             cartGoods: res.data.cartList,
-            cartTotal: res.data.cartTotal
+            cartTotal: res.data.cartTotal || { goodsCount: (res.data.cartList || []).length }
           });
         }
 
@@ -120,7 +120,7 @@ Page({
           console.log(res.data);
           that.setData({
             cartGoods: res.data.cartList,
-            cartTotal: res.data.cartTotal
+            cartTotal: res.data.cartTotal || { goodsCount: (res.data.cartList || []).length }
           });
         }
 
@@ -180,7 +180,7 @@ Page({
         console.log(res.data);
         that.setData({
           //cartGoods: res.data.cartList,
-          //cartTotal: res.data.cartTotal
+          //cartTotal: res.data.cartTotal || { goodsCount: (res.data.cartList || []).length }
         });
       }
 
@@ -269,7 +269,7 @@ Page({
 
         that.setData({
           cartGoods: cartList,
-          cartTotal: res.data.cartTotal
+          cartTotal: res.data.cartTotal || { goodsCount: (res.data.cartList || []).length }
         });
       }
 

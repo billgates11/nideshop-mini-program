@@ -1,0 +1,8 @@
+<view class="container">
+  <view class="login-box">
+    <view class="title">🍰 甜也管理端</view>
+    <view class="sub">请输入管理密码</view>
+    <input class="pwd-input" type="password" placeholder="管理密码" value="{{password}}" bindinput="onInput"/>
+    <button class="login-btn" bindtap="onLogin">登 录</button>
+  </view>
+</view>
