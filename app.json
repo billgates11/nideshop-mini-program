@@ -2,49 +2,30 @@
   "pages": [
     "pages/index/index",
     "pages/catalog/catalog",
-    "pages/newGoods/newGoods",
-    "pages/hotGoods/hotGoods",
-    "pages/ucenter/address/address",
-    "pages/ucenter/addressAdd/addressAdd",
-    "pages/ucenter/footprint/footprint",
-    "pages/ucenter/order/order",
-    "pages/ucenter/orderDetail/orderDetail",
-    "pages/ucenter/express/express",
-    "pages/ucenter/feedback/feedback",
-    "pages/ucenter/coupon/coupon",
-    "pages/ucenter/collect/collect",
-    "pages/auth/login/login",
-    "pages/auth/register/register",
-    "pages/auth/reset/reset",
-    "pages/pay/pay",
-    "pages/payResult/payResult",
-    "pages/ucenter/index/index",
-    "pages/topic/topic",
-    "pages/comment/comment",
-    "pages/commentPost/commentPost",
-    "pages/topicComment/topicComment",
-    "pages/brand/brand",
-    "pages/brandDetail/brandDetail",
-    "pages/search/search",
     "pages/category/category",
+    "pages/goods/goods",
     "pages/cart/cart",
     "pages/shopping/checkout/checkout",
     "pages/shopping/address/address",
     "pages/shopping/addressAdd/addressAdd",
-    "pages/goods/goods",
-    "pages/topicDetail/topicDetail"
+    "pages/ucenter/index/index",
+    "pages/ucenter/order/order",
+    "pages/ucenter/orderDetail/orderDetail",
+    "pages/auth/login/login",
+    "pages/search/search"
   ],
   "window": {
     "backgroundTextStyle": "dark",
     "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "仿网易严选",
+    "navigationBarTitleText": "甜也甜品预定",
     "navigationBarTextStyle": "black",
-    "enablePullDownRefresh": true
+    "enablePullDownRefresh": true,
+    "selectedColor": "#f4a460"
   },
   "tabBar": {
     "backgroundColor": "#fafafa",
     "borderStyle": "white",
-    "selectedColor": "#b4282d",
+    "selectedColor": "#f4a460",
     "color": "#666",
     "list": [
       {
@@ -52,12 +33,6 @@
         "iconPath": "static/images/ic_menu_choice_nor.png",
         "selectedIconPath": "static/images/ic_menu_choice_pressed.png",
         "text": "首页"
-      },
-      {
-        "pagePath": "pages/topic/topic",
-        "iconPath": "static/images/ic_menu_topic_nor.png",
-        "selectedIconPath": "static/images/ic_menu_topic_pressed.png",
-        "text": "专题"
       },
       {
         "pagePath": "pages/catalog/catalog",
@@ -72,6 +47,12 @@
         "text": "购物车"
       },
       {
+        "pagePath": "pages/ucenter/order/order",
+        "iconPath": "static/images/ic_menu_topic_nor.png",
+        "selectedIconPath": "static/images/ic_menu_topic_pressed.png",
+        "text": "订单"
+      },
+      {
         "pagePath": "pages/ucenter/index/index",
         "iconPath": "static/images/ic_menu_me_nor.png",
         "selectedIconPath": "static/images/ic_menu_me_pressed.png",
@@ -83,5 +64,5 @@
     "request": 10000,
     "downloadFile": 10000
   },
-  "debug": true
+  "debug": false
 }

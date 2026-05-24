@@ -6,71 +6,48 @@ Page({
     navList: [],
     categoryList: [],
     currentCategory: {},
-    scrollLeft: 0,
     scrollTop: 0,
-    goodsCount: 0,
-    scrollHeight: 0
+    goodsCount: 0
   },
-  onLoad: function (options) {
+  onLoad: function () {
     this.getCatalog();
   },
   getCatalog: function () {
-    //CatalogList
     let that = this;
-    wx.showLoading({
-      title: '加载中...',
-    });
-    util.request(api.CatalogList).then(function (res) {
+    util.request(api.GoodsCategory).then(function (res) {
+      if (res.errno === 0 && res.data.categoryList) {
         that.setData({
           navList: res.data.categoryList,
-          currentCategory: res.data.currentCategory
+          currentCategory: res.data.currentCategory || res.data.categoryList[0]
         });
-        wx.hideLoading();
-      });
-    util.request(api.GoodsCount).then(function (res) {
-      that.setData({
-        goodsCount: res.data.goodsCount
-      });
+      } else {
+        // 默认分类
+        let defaults = [
+          { id: 1, name: '蛋糕', front_name: '新鲜蛋糕' },
+          { id: 2, name: '面包', front_name: '手工面包' },
+          { id: 3, name: '甜品', front_name: '精致甜品' },
+          { id: 4, name: '咖啡', front_name: '现磨咖啡' },
+          { id: 5, name: '奶茶', front_name: '手作奶茶' }
+        ];
+        that.setData({
+          navList: defaults,
+          currentCategory: defaults[0]
+        });
+      }
     });
-
   },
-  getCurrentCategory: function (id) {
-    let that = this;
-    util.request(api.CatalogCurrent, { id: id })
-      .then(function (res) {
-        that.setData({
-          currentCategory: res.data.currentCategory
-        });
-      });
-  },
-  onReady: function () {
-    // 页面渲染完成
-  },
-  onShow: function () {
-    // 页面显示
-  },
-  onHide: function () {
-    // 页面隐藏
-  },
-  onUnload: function () {
-    // 页面关闭
-  },
-  getList: function () {
-    var that = this;
-    util.request(api.ApiRootUrl + 'api/catalog/' + that.data.currentCategory.cat_id)
-      .then(function (res) {
-        that.setData({
-          categoryList: res.data,
-        });
-      });
-  },
-  switchCate: function (event) {
-    var that = this;
-    var currentTarget = event.currentTarget;
-    if (this.data.currentCategory.id == event.currentTarget.dataset.id) {
-      return false;
+  switchCate: function (e) {
+    let id = e.currentTarget.dataset.id;
+    let current = this.data.navList.find(item => item.id == id);
+    if (current) {
+      this.setData({ currentCategory: current });
     }
-
-    this.getCurrentCategory(event.currentTarget.dataset.id);
+  },
+  goCategory: function (e) {
+    let id = e.currentTarget.dataset.id;
+    let name = e.currentTarget.dataset.name;
+    wx.navigateTo({
+      url: '/pages/category/category?id=' + id + '&name=' + name
+    });
   }
 })

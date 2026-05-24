@@ -12,7 +12,7 @@ Page({
     issueList: [],
     comment: [],
     brand: {},
-    specificationList: [],
+    specificationList: [{id:1,name:"默认",specification_id:1,valueList:[{id:1,specification_id:1,value:"标准",checked:1}]}],
     productList: [],
     relatedGoods: [],
     cartGoodsCount: 0,
@@ -106,6 +106,9 @@ Page({
   getCheckedSpecValue: function () {
     let checkedValues = [];
     let _specificationList = this.data.specificationList;
+    if (!_specificationList || _specificationList.length === 0) {
+      return [{nameId: 0, valueId: 1, valueText: '标准'}];
+    }
     for (let i = 0; i < _specificationList.length; i++) {
       let _checkedObj = {
         nameId: _specificationList[i].specification_id,
@@ -130,7 +133,9 @@ Page({
   },
   //判断规格是否选择完整
   isCheckedAllSpec: function () {
-    return !this.getCheckedSpecValue().some(function (v) {
+    var vals = this.getCheckedSpecValue();
+    if (!vals || vals.length === 0) return true;
+    return !vals.some(function (v) {
       if (v.valueId == 0) {
         return true;
       }
@@ -168,7 +173,9 @@ Page({
 
   },
   getCheckedProductItem: function (key) {
-    return this.data.productList.filter(function (v) {
+    var pl = this.data.productList;
+    if (!pl || pl.length === 0) return [{id: 0, goods_number: 999}];
+    return pl.filter(function (v) {
       if (v.goods_specification_ids == key) {
         return true;
       } else {
@@ -317,6 +324,13 @@ Page({
         });
     }
 
+  },
+
+  buyNow: function () {
+    this.addToCart();
+    wx.switchTab({
+      url: '/pages/cart/cart'
+    });
   },
   cutNumber: function () {
     this.setData({

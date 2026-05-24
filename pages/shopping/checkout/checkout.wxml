@@ -1,85 +1,53 @@
+<!-- 甜也甜品预定 - 下单页 -->
 <view class="container">
-    <view class="address-box">
-        <view class="address-item" bindtap="selectAddress" wx:if="{{checkedAddress.id > 0}}">
-            <view class="l">
-                <text class="name">{{checkedAddress.name}}</text>
-                <text class="default" wx:if="{{checkedAddress.is_default === 1}}">默认</text>
-            </view>
-            <view class="m">
-                <text class="mobile">{{checkedAddress.mobile}}</text>
-                <text class="address">{{checkedAddress.full_region + checkedAddress.address}}</text>
-            </view>
-            <view class="r">
-                <image src="/static/images/address_right.png"></image>
-            </view>
-        </view>
-        <view class="address-item address-empty" bindtap="addAddress" wx:if="{{checkedAddress.id <= 0}}">
-            <view class="m">
-               还没有收货地址，去添加
-            </view>
-            <view class="r">
-                <image src="/static/images/address_right.png"></image>
-            </view>
-        </view>
+  <!-- 预定人信息 -->
+  <view class="section contact-box">
+    <view class="section-title">预定人信息</view>
+    <view class="form-row">
+      <text class="label required">姓名</text>
+      <input class="input" placeholder="请输入您的姓名" value="{{customerName}}" bindinput="onNameInput"/>
     </view>
+    <view class="form-row">
+      <text class="label required">电话</text>
+      <input class="input" type="number" maxlength="11" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput"/>
+    </view>
+    <view class="form-row">
+      <text class="label">地址</text>
+      <input class="input" placeholder="选填，到店自取可不填" value="{{address}}" bindinput="onAddressInput"/>
+    </view>
+    <view class="form-row">
+      <text class="label">备注</text>
+      <input class="input" placeholder="口味要求、取货时间等" value="{{remark}}" bindinput="onRemarkInput"/>
+    </view>
+  </view>
 
-    <view class="coupon-box">
-        <view class="coupon-item">
-            <view class="l">
-                <text class="name">请选择优惠券</text>
-                <text class="txt">{{couponList.length}}张</text>
-            </view>
-            <view class="r">
-                <image src="/static/images/address_right.png"></image>
-            </view>
+  <!-- 商品列表 -->
+  <view class="section goods-box">
+    <view class="section-title">预定商品</view>
+    <view class="item" wx:for="{{checkedGoodsList}}" wx:key="id">
+      <view class="img">
+        <image src="{{item.list_pic_url}}" mode="aspectFill"></image>
+      </view>
+      <view class="info">
+        <text class="name">{{item.goods_name}}</text>
+        <view class="row">
+          <text class="price">¥{{item.retail_price}}</text>
+          <text class="number">x{{item.number}}</text>
         </view>
+      </view>
     </view>
+  </view>
 
-    <view class="order-box">
-        <view class="order-item">
-            <view class="l">
-                <text class="name">商品合计</text>
-            </view>
-            <view class="r">
-                <text class="txt">￥{{goodsTotalPrice}}</text>
-            </view>
-        </view>
-        <view class="order-item">
-            <view class="l">
-                <text class="name">运费</text>
-            </view>
-            <view class="r">
-                <text class="txt">￥{{freightPrice}}</text>
-            </view>
-        </view>
-        <view class="order-item no-border">
-            <view class="l">
-                <text class="name">优惠券</text>
-            </view>
-            <view class="r">
-                <text class="txt">-￥{{couponPrice}}</text>
-            </view>
-        </view>
+  <!-- 合计 -->
+  <view class="section price-box">
+    <view class="price-row">
+      <text class="label">合计</text>
+      <text class="amount">¥{{actualPrice}}</text>
     </view>
+  </view>
 
-    <view class="goods-items">
-        <view class="item" wx:for="{{checkedGoodsList}}" wx:key="{{item.id}}">
-            <view class="img">
-                <image src="{{item.list_pic_url}}"></image>
-            </view>
-            <view class="info">
-                <view class="t">
-                    <text class="name">{{item.goods_name}}</text>
-                    <text class="number">x{{item.number}}</text>
-                </view>
-                <view class="m">{{item.goods_specifition_name_value}}</view>
-                <view class="b">￥{{item.retail_price}}</view>
-            </view>
-        </view>
-    </view>
-
-    <view class="order-total">
-        <view class="l">实付：￥{{actualPrice}}</view>
-        <view class="r" bindtap="submitOrder">去付款</view>
-    </view>
+  <!-- 提交按钮 -->
+  <view class="submit-wrap">
+    <view class="submit-btn" bindtap="submitOrder">提交预定</view>
+  </view>
 </view>

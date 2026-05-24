@@ -1,23 +1,14 @@
+<!-- 甜也甜品预定 - 预定结果 -->
 <view class="container">
-  <view class="pay-result">
-    <view class="success" wx:if="{{status == true}}">
-      <view class="msg">付款成功</view>
-      <view class="btns">
-        <navigator class="btn" url="/pages/ucenter/order/order" open-type="redirect">查看订单</navigator>
-        <navigator class="btn" url="/pages/index/index" open-type="switchTab">继续逛</navigator>
-      </view>
+  <view class="msg {{status == 1 ? 'success' : 'fail'}}">
+    <view class="icon-box">
+      <text class="icon">{{status == 1 ? '✅' : '❌'}}</text>
     </view>
-    <view class="error" wx:if="{{status != true}}">
-      <view class="msg">付款失败</view>
-      <view class="tips">
-        <view class="p">请在 <text class="time">1小时</text> 内完成付款</view>
-        <view class="p">否则订单将会被系统取消</view>
-      </view>
-      <view class="btns">
-        <navigator class="btn" url="/pages/ucenter/order/order" open-type="redirect">查看订单</navigator>
-        <view class="btn" bindtap='payOrder'>重新付款</view>
-      </view>
-    </view>
+    <text class="title">{{status == 1 ? '预定成功！' : '预定失败'}}</text>
+    <text class="desc">{{status == 1 ? '老板已收到您的预定，请按时取货～' : '请返回重试，或联系店主'}}</text>
   </view>
-
+  <view class="btn-group">
+    <navigator url="/pages/index/index" open-type="switchTab" class="btn btn-home">返回首页</navigator>
+    <navigator url="/pages/ucenter/order/order" open-type="switchTab" class="btn btn-order">我的订单</navigator>
+  </view>
 </view>
